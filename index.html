@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Molière | Le Grand Théâtre Français</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- PAGE 1 : ACCUEIL -->
+
+    <section id="homeScreen">
+        <button id="enterButton" aria-label="Entrer dans le théâtre"></button>
+    </section>
+
+
+    <!-- PAGE 2 : LE PLAN DU VOYAGE -->
+
+    <section id="planScreen" class="hidden">
+
+        <div class="plan-content">
+
+            <p class="plan-subtitle">
+                VOYAGE AU CŒUR DU XVIIe SIÈCLE
+            </p>
+
+            <h1>LE PLAN DU VOYAGE</h1>
+
+            <div class="gold-line"></div>
+
+            <p class="plan-description">
+                Découvrez l'univers de Molière à travers six grandes étapes.
+            </p>
+
+            <div class="plan-grid">
+
+                <button class="chapter-card" data-chapter="1">
+                    <span class="chapter-number">01</span>
+                    <h2>Molière et la langue française</h2>
+                    <p>Un homme qui a marqué la langue française.</p>
+                    <span class="discover">DÉCOUVRIR →</span>
+                </button>
+
+                <button class="chapter-card" data-chapter="2">
+                    <span class="chapter-number">02</span>
+                    <h2>La France au XVIIe siècle</h2>
+                    <p>Un siècle riche en art et en culture.</p>
+                    <span class="discover">DÉCOUVRIR →</span>
+                </button>
+
+                <button class="chapter-card" data-chapter="3">
+                    <span class="chapter-number">03</span>
+                    <h2>Louis XIV et Versailles</h2>
+                    <p>Le Roi-Soleil et la cour royale.</p>
+                    <span class="discover">DÉCOUVRIR →</span>
+                </button>
+
+                <button class="chapter-card" data-chapter="4">
+                    <span class="chapter-number">04</span>
+                    <h2>La littérature et le théâtre classique</h2>
+                    <p>Les grandes règles du théâtre classique.</p>
+                    <span class="discover">DÉCOUVRIR →</span>
+                </button>
+
+                <button class="chapter-card" data-chapter="5">
+                    <span class="chapter-number">05</span>
+                    <h2>La vie et les œuvres de Molière</h2>
+                    <p>Son parcours et ses pièces célèbres.</p>
+                    <span class="discover">DÉCOUVRIR →</span>
+                </button>
+
+                <button class="chapter-card" data-chapter="6">
+                    <span class="chapter-number">06</span>
+                    <h2>Son héritage</h2>
+                    <p>Pourquoi Molière reste célèbre aujourd'hui.</p>
+                    <span class="discover">DÉCOUVRIR →</span>
+                </button>
+
+            </div>
+
+            <button id="backHomeBtn">
+                ← RETOUR À L'ACCUEIL
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- PAGE 3 : CONTENU DES CHAPITRES -->
+
+    <section id="chapterScreen" class="hidden">
+
+        <div class="chapter-content">
+
+            <p class="chapter-small-title">
+                LE GRAND THÉÂTRE FRANÇAIS
+            </p>
+
+            <span id="chapterNumber"></span>
+
+            <h1 id="chapterTitle"></h1>
+
+            <div class="gold-line"></div>
+
+            <div id="chapterText"></div>
+
+            <div class="chapter-navigation">
+
+                <button id="previousChapterBtn">
+                    ← CHAPITRE PRÉCÉDENT
+                </button>
+
+                <button id="backPlanBtn">
+                    PLAN DU VOYAGE
+                </button>
+
+                <button id="nextChapterBtn">
+                    CHAPITRE SUIVANT →
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+<!-- PAGE 4 : QUIZ FINAL -->
+
+<section id="quizScreen" class="hidden">
+
+    <div class="ending-content">
+
+        <p class="plan-subtitle">LE DERNIER DÉFI</p>
+        <h1>QUIZ FINAL</h1>
+        <div class="gold-line"></div>
+
+        <p>Testez vos connaissances sur Molière et son époque.</p>
+
+        <div id="quizContainer"></div>
+
+        <button id="submitQuizBtn">TERMINER LE QUIZ</button>
+
+        <div id="quizResult"></div>
+
+        <button id="quizContinueBtn" class="hidden">
+            DÉCOUVRIR LA CONCLUSION →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- PAGE 5 : CONCLUSION -->
+
+<section id="conclusionScreen" class="hidden">
+
+    <div class="ending-content">
+
+        <p class="plan-subtitle">LA FIN DU VOYAGE</p>
+
+        <h1>CONCLUSION</h1>
+
+        <div class="gold-line"></div>
+
+        <h2>Un héritage éternel</h2>
+
+        <p>
+            Molière n'était pas seulement un grand dramaturge.
+            Il était un observateur de son époque, capable de
+            transformer les défauts humains en comédies inoubliables.
+        </p>
+
+        <p>
+            Plusieurs siècles après sa disparition, ses œuvres
+            continuent de faire rire, réfléchir et inspirer
+            le monde entier.
+        </p>
+
+        <button id="toThanksBtn">
+            CONTINUER →
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- PAGE 6 : MERCI -->
+
+<section id="thanksScreen" class="hidden">
+
+    <div class="ending-content">
+
+        <p class="plan-subtitle">FIN DE LA REPRÉSENTATION</p>
+
+        <h1>MOLIÈRE</h1>
+
+        <div class="gold-line"></div>
+
+        <h2>MERCI POUR VOTRE ATTENTION</h2>
+
+        <p>
+            Nous espérons que ce voyage au cœur du théâtre
+            français vous a plu.
+        </p>
+
+        <p class="final-message">
+            LE THÉÂTRE CONTINUE...
+        </p>
+
+        <button id="restartJourneyBtn">
+            RECOMMENCER LE VOYAGE
+        </button>
+
+    </div>
+
+</section>
+
+
+    <script src="main.js"></script>
+
+</body>
+</html>
