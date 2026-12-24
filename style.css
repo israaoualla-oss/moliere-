@@ -558,3 +558,306 @@ body {
     letter-spacing: 5px;
     margin-top: 45px !important;
 }
+
+/* =================================
+   CINEMATIC ACTION EFFECTS
+================================= */
+
+/* انتقال بين الصفحات */
+#planScreen:not(.hidden),
+#chapterScreen:not(.hidden),
+#quizScreen:not(.hidden),
+#conclusionScreen:not(.hidden),
+#thanksScreen:not(.hidden) {
+    animation: screenReveal 0.8s ease both;
+}
+
+@keyframes screenReveal {
+    from {
+        opacity: 0;
+        filter: brightness(0.4);
+    }
+    to {
+        opacity: 1;
+        filter: brightness(1);
+    }
+}
+
+/* حركة محتوى الفصول */
+.chapter-content.scene-enter {
+    animation: chapterReveal 0.9s ease both;
+}
+
+@keyframes chapterReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* ظهور النصوص تدريجياً */
+#chapterText h2,
+#chapterText p,
+#chapterText ul {
+    animation: textReveal 0.7s ease both;
+}
+
+#chapterText h2 { animation-delay: 0.1s; }
+#chapterText p { animation-delay: 0.2s; }
+#chapterText ul { animation-delay: 0.3s; }
+
+@keyframes textReveal {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* توهج العناوين */
+#chapterTitle,
+.ending-content h1 {
+    animation: goldGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes goldGlow {
+    from {
+        text-shadow: 0 0 8px rgba(201,155,80,0.2);
+    }
+    to {
+        text-shadow:
+            0 0 15px rgba(201,155,80,0.65),
+            0 0 30px rgba(201,155,80,0.2);
+    }
+}
+
+/* حركة بطاقات الفصول */
+.chapter-card {
+    animation: cardAppear 0.7s ease both;
+}
+
+.chapter-card:nth-child(2) { animation-delay: 0.1s; }
+.chapter-card:nth-child(3) { animation-delay: 0.2s; }
+.chapter-card:nth-child(4) { animation-delay: 0.3s; }
+.chapter-card:nth-child(5) { animation-delay: 0.4s; }
+.chapter-card:nth-child(6) { animation-delay: 0.5s; }
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* تحسين الأزرار */
+button {
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                background 0.3s ease;
+}
+
+button:hover {
+    box-shadow: 0 0 18px rgba(201,155,80,0.3);
+}
+
+/* احترام إعدادات تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* =========================
+   ANCIENT BOOK DESIGN
+========================= */
+
+.chapter-content {
+    position: relative;
+    isolation: isolate;
+    max-width: 900px;
+    margin: 35px auto;
+    padding: 55px 65px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(105, 70, 35, 0.12),
+            transparent 8%,
+            transparent 92%,
+            rgba(105, 70, 35, 0.12)
+        ),
+        linear-gradient(
+            135deg,
+            #f4e6c8,
+            #e8d4ad,
+            #f6e9ce
+        );
+
+    color: #382719;
+    border: 2px solid #b18a50;
+    border-radius: 5px 14px 14px 5px;
+
+    box-shadow:
+        0 0 0 7px rgba(184, 143, 79, 0.12),
+        0 20px 55px rgba(0, 0, 0, 0.6),
+        inset 12px 0 18px rgba(80, 48, 20, 0.12);
+
+    overflow: hidden;
+}
+
+/* Decorative book line */
+
+.chapter-content::before {
+    content: "";
+    position: absolute;
+    top: 20px;
+    bottom: 20px;
+    left: 22px;
+    width: 2px;
+    background: rgba(145, 105, 53, 0.35);
+}
+
+.chapter-content::after {
+    content: "✦";
+    position: absolute;
+    top: 18px;
+    right: 25px;
+    color: #a77c3e;
+    font-size: 25px;
+}
+
+/* Chapter number */
+
+#chapterNumber {
+    color: #98713c;
+    letter-spacing: 4px;
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+/* Chapter title */
+
+#chapterTitle {
+    color: #55371e;
+    font-family: Georgia, serif;
+    font-size: 34px;
+    text-align: center;
+    margin-bottom: 30px;
+    text-shadow: none;
+}
+
+/* Chapter text */
+
+#chapterText {
+    color: #382719;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    line-height: 2;
+    text-align: justify;
+}
+
+#chapterText h2 {
+    color: #80572b;
+    font-size: 23px;
+    margin: 25px 0 12px;
+}
+
+#chapterText p {
+    margin-bottom: 18px;
+}
+
+#chapterText ul {
+    padding-left: 28px;
+    margin-bottom: 20px;
+}
+
+#chapterText li {
+    margin-bottom: 10px;
+}
+
+/* Book navigation */
+
+#previousChapterBtn,
+#nextChapterBtn,
+#backPlanBtn {
+    margin-top: 20px;
+}
+
+/* Page turning animation */
+
+.chapter-content.book-turn {
+    animation: bookPageTurn 0.8s ease both;
+}
+
+@keyframes bookPageTurn {
+    0% {
+        opacity: 0;
+        transform: perspective(1200px) rotateY(-12deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: perspective(1200px) rotateY(0deg);
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+    .chapter-content {
+        margin: 15px;
+        padding: 40px 30px;
+    }
+
+    #chapterTitle {
+        font-size: 25px;
+    }
+
+    #chapterText {
+        font-size: 16px;
+    }
+}
+/* BLACK TEXT ON BOOK PAGES */
+
+.chapter-content {
+    color: #000000;
+}
+
+#chapterNumber {
+    color: #000000;
+}
+
+#chapterTitle {
+    color: #000000;
+}
+
+#chapterText {
+    color: #000000;
+}
+
+#chapterText h2 {
+    color: #000000;
+}
+
+#chapterText p,
+#chapterText li {
+    color: #000000;
+}  

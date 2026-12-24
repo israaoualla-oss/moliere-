@@ -482,7 +482,13 @@ chapterCards.forEach(function(card) {
     });
 
 });
+const bookPage = document.querySelector(".chapter-content");
 
+bookPage.classList.remove("book-turn");
+
+void bookPage.offsetWidth;
+
+bookPage.classList.add("book-turn");
 
 
 
@@ -510,6 +516,7 @@ const nextChapterBtn =
 
 let currentChapter = 1;
 
+
 function showChapter(number) {
 
     if (!chapters[number]) return;
@@ -517,8 +524,7 @@ function showChapter(number) {
     currentChapter = number;
 
     chapterNumber.textContent =
-        "CHAPITRE " + String(number).padStart(2, "0");
-
+"CHAPITRE " + String(number).padStart(2, "0") + " / 06";
     chapterTitle.textContent = chapters[number].title;
 
     chapterText.innerHTML = chapters[number].content;
@@ -527,14 +533,25 @@ function showChapter(number) {
     homeScreen.classList.add("hidden");
     chapterScreen.classList.remove("hidden");
 
+    // Animation du chapitre
+    const content = document.querySelector(".chapter-content");
+
+    content.classList.remove("scene-enter");
+
+    void content.offsetWidth;
+
+    content.classList.add("scene-enter");
+
     previousChapterBtn.disabled = number === 1;
+
     nextChapterBtn.disabled = false;
 
-nextChapterBtn.textContent =
-    number === 6 ? "QUIZ FINAL →" : "CHAPITRE SUIVANT →";
+    nextChapterBtn.textContent =
+        number === 6 ? "QUIZ FINAL →" : "CHAPITRE SUIVANT →";
 
     chapterScreen.scrollTop = 0;
 }
+
 
 previousChapterBtn.addEventListener("click", function() {
     if (currentChapter > 1) {
